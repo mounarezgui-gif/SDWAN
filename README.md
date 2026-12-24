@@ -1,7 +1,11 @@
 # SD-WAN multi-sites : VXLAN, Ryu (OpenFlow 1.3) et agent autonome
 
 Équipe : Mouna Rezgui et Maram Bahri. Cible : Ubuntu Server 24.04 dans VMware.
+## 🎥 Project Demo
 
+Watch the demonstration of our **AI-powered SD-WAN project**, showcasing the multi-site VXLAN architecture, Ryu SDN controller, network monitoring, and intelligent WAN failover.
+
+[▶️ Watch the SD-WAN Demo on Vimeo](https://vimeo.com/1257813999)
 ## Installation et lancement
 
     unzip sdwan-vxlan-ryu.zip && cd sdwan-vxlan-ryu
@@ -62,3 +66,4 @@ Les paramètres se trouvent dans `config/config.yaml`. Arrêtez l'agent et netto
 | `Namespaces déjà présents` | `sudo bash scripts/cleanup.sh` |
 | Exporter en erreur 503 | lancer l'agent au moins un cycle |
 | Tunnel supprimé après T06 | nettoyer puis redéployer |
+
