@@ -1,0 +1,32 @@
+# Configuration centralisée : topologie, adressage et politique de l'agent.
+sites:
+  s1: {id: 1, lan: 10.1.0.0/24}
+  s2: {id: 2, lan: 10.2.0.0/24}
+  s3: {id: 3, lan: 10.3.0.0/24}
+
+# Réseaux de transport. Un routeur de site N reçoit l'adresse .N
+wans:
+  wan1: {id: 1, subnet: 172.16.1.0/24}
+  wan2: {id: 2, subnet: 172.16.2.0/24}
+
+# Extrémités des tunnels : 10.255.<wan><siteA><siteB>.0/30
+tunnel_prefix: 10.255
+
+primary_wan: wan1
+
+overlay: vxlan                 # vxlan (défaut) ou gre
+vxlan_port: 4789
+
+controller:                    # contrôleur Ryu, OpenFlow 1.3
+  host: 127.0.0.1
+  port: 6653
+
+agent:
+  max_latency_ms: 150          # RTT moyen maximal
+  max_loss_pct: 20             # perte maximale tolérée
+  consecutive_bad_cycles: 2
+  primary_recovery_cycles: 5
+  interval_seconds: 10
+  ping_count: 5
+  ping_interval: 0.2
+  ping_timeout: 1
